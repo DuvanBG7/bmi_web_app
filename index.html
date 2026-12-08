@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calculadora de IMC</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: #eef2f7;
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .card {
+      background: #fff;
+      width: 100%;
+      max-width: 400px;
+      padding: 28px;
+      border-radius: 12px;
+      box-shadow: 0 4px 16px rgba(0,0,0,.1);
+    }
+    h1 { margin: 0 0 6px; font-size: 1.5rem; color: #1f3a5f; }
+    p.sub { margin: 0 0 20px; color: #666; font-size: .9rem; }
+    label { display: block; margin: 14px 0 6px; font-weight: bold; color: #333; }
+    input {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 1rem;
+    }
+    button {
+      width: 100%;
+      margin-top: 20px;
+      padding: 12px;
+      background: #1f6feb;
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+    button:hover { background: #1558c0; }
+    #resultado {
+      margin-top: 20px;
+      padding: 14px;
+      border-radius: 8px;
+      text-align: center;
+      display: none;
+    }
+    #resultado .valor { font-size: 2rem; font-weight: bold; }
+    #resultado .categoria { font-size: 1.1rem; margin-top: 4px; }
+    .bajo { background: #dbeafe; color: #1e40af; }
+    .normal { background: #dcfce7; color: #166534; }
+    .sobrepeso { background: #fef9c3; color: #854d0e; }
+    .obesidad { background: #fee2e2; color: #991b1b; }
+    .error { background: #fee2e2; color: #991b1b; }
+    small { display: block; margin-top: 16px; color: #888; text-align: center; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Calculadora de IMC</h1>
+    <p class="sub">Índice de Masa Corporal = peso (kg) / estatura² (m)</p>
+
+    <label for="peso">Peso (kg)</label>
+    <input type="number" id="peso" placeholder="Ej: 70" min="1" step="0.1">
+
+    <label for="estatura">Estatura (m)</label>
+    <input type="number" id="estatura" placeholder="Ej: 1.75" min="0.5" max="2.5" step="0.01">
+
+    <button onclick="calcularIMC()">Calcular</button>
+
+    <div id="resultado">
+      <div class="valor"></div>
+      <div class="categoria"></div>
+    </div>
+
+    <small>Resultado informativo; no reemplaza una valoración médica.</small>
+  </div>
+
+  <script>
+    function calcularIMC() {
+      const peso = parseFloat(document.getElementById('peso').value);
+      const estatura = parseFloat(document.getElementById('estatura').value);
+      const caja = document.getElementById('resultado');
+      const valor = caja.querySelector('.valor');
+      const categoria = caja.querySelector('.categoria');
+
+      caja.style.display = 'block';
+
+      if (!peso || !estatura || peso <= 0 || estatura <= 0) {
+        caja.className = 'error';
+        valor.textContent = '';
+        categoria.textContent = 'Ingresa un peso y una estatura válidos.';
+        return;
+      }
+
+      const imc = peso / (estatura * estatura);
+      let texto, clase;
+
+      if (imc < 18.5)      { texto = 'Bajo peso';  clase = 'bajo'; }
+      else if (imc < 25)   { texto = 'Peso normal'; clase = 'normal'; }
+      else if (imc < 30)   { texto = 'Sobrepeso';  clase = 'sobrepeso'; }
+      else                 { texto = 'Obesidad';   clase = 'obesidad'; }
+
+      caja.className = clase;
+      valor.textContent = 'IMC: ' + imc.toFixed(2);
+      categoria.textContent = texto;
+    }
+  </script>
+</body>
+</html>
